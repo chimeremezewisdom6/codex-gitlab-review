@@ -175,6 +175,14 @@ The tests do not call OpenAI or GitLab. They do exercise the real HTTP and subpr
 
 This project is MIT-licensed. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
 
+## Project evidence
+
+- [Application notes](docs/APPLICATION.md)
+- [Maintainer portfolio](docs/PORTFOLIO.md)
+- [Public acceptance research](docs/SUCCESSFUL_APPLICANTS.md)
+- [Verification record](docs/VERIFICATION.md)
+- [Ecosystem need](docs/ECOSYSTEM_NEED.md)
+
 ## Contributing and roadmap
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`ROADMAP.md`](ROADMAP.md). The next useful additions are Azure DevOps and Bitbucket adapters, inline discussions, and a prebuilt container image.
