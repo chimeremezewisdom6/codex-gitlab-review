@@ -6,13 +6,13 @@ This is a record of **publicly visible** acceptance signals, not a sample of all
 
 ## What I found
 
-I found **19 public signals**, including six named by OpenAI's own account. I did **not** find 20 independently verifiable individual acceptance reports. The twentieth signal is not invented here. Many recipients are private, and the program has issued thousands of grants.
+I found **19 public signals**, including six named by OpenAI's own account. I did **not** find 20 independently verifiable individual acceptance reports. The twentieth signal is not invented here. Many recipients are private.
 
 | # | Person / project | Public evidence | What was visible at acceptance | Confidence |
 |---:|---|---|---|---|
 | 1 | `@athasdev` / Athas | [OpenAI thread](https://x.com/OpenAIDevs/status/2034315278964998407) | Public repo `athasdev/athas`, created 2025-06-21, 3,319 stars at scan; a Rust/GPUI code editor | Confirmed, named by OpenAI |
 | 2 | `@LLMJunky` / project not identified | [OpenAI thread](https://x.com/OpenAIDevs/status/2034315278964998407) | First-person "Wow, this was unexpected"; project not public in the post | Confirmed, project unknown |
-| 3 | `@evalstate` / Shaun Smith | [OpenAI thread](https://x.com/OpenAIDevs/status/2034315278964998407) | First-person accepted; his public repos at scan had 0 stars; project not identified | Confirmed, project unknown |
+| 3 | `@evalstate` / Shaun Smith | [OpenAI thread](https://x.com/OpenAIDevs/status/2034315278964998407) | First-person accepted; the five public repos returned by the API at scan had 0 stars; project not identified | Confirmed, project unknown |
 | 4 | `@minpeter` / Woonggi Min | [OpenAI thread](https://x.com/OpenAIDevs/status/2034315278964998407) | First-person "OpenAI gave me 6 months"; public repo `minpeter/agent-android` had 62 stars | Confirmed, project unknown |
 | 5 | `@YinsenW_` / Cherry Studio | [OpenAI thread](https://x.com/OpenAIDevs/status/2034315278964998407) | `CherryHQ/cherry-studio`, created 2024-05-24, 54,322 stars at scan | Confirmed, named by OpenAI |
 | 6 | `@DrDatta_AIIMS` / CRASHLab | [OpenAI thread](https://x.com/OpenAIDevs/status/2034315278964998407) | Lab-wide Codex access through ChatGPT Pro; not an individual repo acceptance | Confirmed, organizational |

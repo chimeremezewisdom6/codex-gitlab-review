@@ -26,9 +26,9 @@ Prepared with assistance from an AI agent (OpenHands) on behalf of the applicant
 | OpenAI Organization ID | The applicant must copy this from https://platform.openai.com/settings/organization |
 | Anything else | Use the text below |
 
-## "Why does this repository qualify?" — 437 characters
+## "Why does this repository qualify?" — 430 characters
 
-> codex-gitlab-review is an MIT adapter that runs Codex CLI in GitLab CI and posts one updateable MR note. It targets self-managed or older GitLab and API-key-only pipelines that the cloud beta does not. I own it and maintain its releases, docs, and 16 tests. I also have four open upstream Python PRs (django-dynamic-preferences, urlobject, ParallelSSH) and one closed mongomock duplicate. New project: 0 stars/users; no adoption claimed.
+> codex-gitlab-review is an MIT adapter that runs Codex CLI in GitLab CI and posts one updateable MR note. It targets the CI-local path for self-managed or older GitLab and API-key-only pipelines. I own it and maintain its releases, docs, and 16 tests. I also have four open upstream Python PRs (django-dynamic-preferences, urlobject, ParallelSSH) and one closed mongomock duplicate. New project: 0 stars/users; no adoption claimed.
 
 ## "How will you use API credits?" — 283 characters
 
@@ -73,7 +73,7 @@ It does not merge, approve, push code, or store source code.
 
 1. Confirm the repository and release are public.
 2. Fill the form with the values above.
-3. Use the 437-character and 283-character answers unchanged unless the form limits differ.
+3. Use the 430-character and 283-character answers unchanged unless the form limits differ.
 4. Add the OpenAI Organization ID and your legal identity.
 5. Read and accept the program terms yourself.
 6. Do not claim stars, users, downloads, or maintainer status that do not exist.

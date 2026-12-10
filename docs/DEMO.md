@@ -15,15 +15,15 @@ python -m pip install -e '.[test]'
 
 ```text
 $ python -m pytest -q
-...........                                                              [100%]
-12 passed
+................                                                         [100%]
+16 passed
 ```
 
 ## 3. Show the CLI
 
 ```text
 $ codex-gitlab-review --version
-0.1.0
+0.1.3
 
 $ codex-gitlab-review --help
 usage: codex-gitlab-review [-h] [--project-id PROJECT_ID] ...
@@ -56,12 +56,12 @@ The new test covers a transient HTTP 502 followed by a successful note creation.
 
 ```text
 $ python -m build
-Successfully built codex_gitlab_review-0.1.0.tar.gz and codex_gitlab_review-0.1.0-py3-none-any.whl
+Successfully built codex_gitlab_review-0.1.3.tar.gz and codex_gitlab_review-0.1.3-py3-none-any.whl
 
 $ python -m venv /tmp/cgr-clean
-$ /tmp/cgr-clean/bin/python -m pip install dist/codex_gitlab_review-0.1.0-py3-none-any.whl
+$ /tmp/cgr-clean/bin/python -m pip install dist/codex_gitlab_review-0.1.3-py3-none-any.whl
 $ /tmp/cgr-clean/bin/codex-gitlab-review --version
-0.1.0
+0.1.3
 ```
 
 ## 6. What the tests prove
@@ -71,6 +71,8 @@ $ /tmp/cgr-clean/bin/codex-gitlab-review --version
 - A missing token produces a clear error.
 - A fake Codex executable is invoked through a real subprocess, and its output is captured.
 - A failing Codex executable is reported with its exit code.
+- A transient GitLab GET is retried; a failed note-creation POST is not retried.
+- The GitLab CI template and Codex skill metadata parse correctly.
 
 ## 7. What requires real credentials
 
