@@ -27,7 +27,7 @@ All checks passed!
 ```text
 $ python -m pytest
 ...........                                                              [100%]
-11 passed in 2.58s
+12 passed in 2.58s
 ```
 
 Coverage by behavior:

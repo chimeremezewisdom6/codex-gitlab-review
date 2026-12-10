@@ -94,3 +94,8 @@ def test_gitlab_http_error_is_reported():
         client = GitLabClient(url, "bad")
         with pytest.raises(GitLabError, match="HTTP 403"):
             client.find_note("group/project", "7", "marker")
+
+
+def test_rejects_non_http_api_url():
+    with pytest.raises(GitLabError, match="http"):
+        GitLabClient("file:///tmp/gitlab", "secret")

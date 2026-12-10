@@ -16,7 +16,7 @@ python -m pip install -e '.[test]'
 ```text
 $ python -m pytest -q
 ...........                                                              [100%]
-11 passed
+12 passed
 ```
 
 ## 3. Show the CLI

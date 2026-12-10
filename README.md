@@ -2,7 +2,7 @@
 
 Run an [OpenAI Codex CLI](https://github.com/openai/codex) review on a GitLab merge request and post the result as a single, updateable MR note.
 
-**Status:** `v0.1.0`, first release 2026-12-10. This is a new independent project. It has no independent adoption yet, and it is not affiliated with or endorsed by OpenAI or GitLab.
+**Status:** `v0.1.1`, first release 2026-12-10. This is a new independent project. It has no independent adoption yet, and it is not affiliated with or endorsed by OpenAI or GitLab.
 
 ## The problem
 
@@ -49,7 +49,7 @@ codex-review:
     - apt-get update
     - apt-get install -y --no-install-recommends python3 python3-pip git
     - npm install -g "@openai/codex@${CODEX_VERSION}"
-    - python3 -m pip install --quiet --break-system-packages "codex-gitlab-review @ git+https://github.com/chimeremezewisdom6/codex-gitlab-review.git@v0.1.0"
+    - python3 -m pip install --quiet --break-system-packages "codex-gitlab-review @ git+https://github.com/chimeremezewisdom6/codex-gitlab-review.git@v0.1.1"
     - git fetch --no-tags origin "$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
   script:
     - codex-gitlab-review --base "origin/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
@@ -154,7 +154,7 @@ The tests do not call OpenAI or GitLab. They do exercise the real HTTP and subpr
 
 ## Limitations
 
-- GitLab only in `v0.1.0`; Azure DevOps and Bitbucket are on the roadmap.
+- GitLab only in `v0.1.1`; Azure DevOps and Bitbucket are on the roadmap.
 - Posts one MR note, not inline discussions.
 - Requires a Codex login or API key; review usage may consume OpenAI API credits.
 - The GitLab token must be able to create notes; `CI_JOB_TOKEN` is not guaranteed to work.

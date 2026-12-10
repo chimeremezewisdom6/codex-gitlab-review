@@ -32,7 +32,7 @@
 ## Supporting evidence
 
 - Repository: https://github.com/chimeremezewisdom6/codex-gitlab-review
-- Release: https://github.com/chimeremezewisdom6/codex-gitlab-review/releases/tag/v0.1.0
+- Release: https://github.com/chimeremezewisdom6/codex-gitlab-review/releases/tag/v0.1.1
 - Ecosystem need: https://github.com/chimeremezewisdom6/codex-gitlab-review/blob/main/docs/ECOSYSTEM_NEED.md
 - GitLab gap: https://github.com/openai/codex/issues/63437
 - Azure DevOps request: https://github.com/openai/codex/issues/10665
@@ -52,7 +52,7 @@ It does not reimplement code review, merge code, approve merge requests, or stor
 ## Honest weaknesses
 
 - New project, zero independent adoption.
-- GitLab only in v0.1.0.
+- GitLab only in v0.1.1.
 - No inline discussions yet.
 - Requires a paid OpenAI API key or Codex login for the review step.
 - The application's ecosystem argument depends on OpenAI accepting a new integration project, not an established library.

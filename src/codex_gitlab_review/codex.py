@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import os
-import subprocess
+import subprocess  # nosec B404
 import tempfile
 from pathlib import Path
 
@@ -28,7 +28,7 @@ def build_command(
 
 
 def login_with_api_key(codex_bin: str, api_key: str, timeout: int = 60) -> None:
-    result = subprocess.run(
+    result = subprocess.run(  # nosec B603
         [codex_bin, "login", "--with-api-key"],
         input=api_key + "\n",
         text=True,
@@ -54,7 +54,7 @@ def run_review(
         output_path = output.name
     command = build_command(codex_bin, output_path, base=base, model=model)
     try:
-        result = subprocess.run(
+        result = subprocess.run(  # nosec B603
             command,
             cwd=cwd,
             text=True,

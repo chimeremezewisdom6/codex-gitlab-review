@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from typing import Any
 from urllib.error import HTTPError, URLError
-from urllib.parse import quote, urlencode
+from urllib.parse import quote, urlencode, urlparse
 from urllib.request import Request, urlopen
 
 
@@ -17,6 +17,9 @@ class GitLabClient:
     def __init__(self, api_url: str, token: str, timeout: int = 30) -> None:
         if not token:
             raise GitLabError("A GitLab token is required to post or update a note.")
+        parsed = urlparse(api_url)
+        if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+            raise GitLabError("GitLab API URL must be an http(s) URL with a host.")
         self.api_url = api_url.rstrip("/")
         self.token = token
         self.timeout = timeout
@@ -38,7 +41,7 @@ class GitLabClient:
             },
         )
         try:
-            with urlopen(request, timeout=self.timeout) as response:
+            with urlopen(request, timeout=self.timeout) as response:  # nosec B310
                 raw = response.read()
                 return json.loads(raw.decode("utf-8")) if raw else {}
         except HTTPError as exc:
