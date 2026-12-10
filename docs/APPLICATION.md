@@ -12,8 +12,10 @@
 - The applicant owns this repository and is its primary maintainer.
 - The repository is public, MIT-licensed, has a release, 12 tests, documentation, and a CI workflow file (activation is pending a GitHub token with the `workflow` scope).
 - The project is new and has **no independent adoption yet**. No stars, downloads, forks, users, or project age are claimed.
-- The application therefore rests on the ecosystem-importance provision: Codex has an official cloud GitLab beta, but the CI-local/self-managed/air-gapped path remains uncovered. The project addresses that documented operational gap.
-- This is a weaker adoption case than an established project. Acceptance is not guaranteed.
+- The application therefore rests on the ecosystem-importance provision: Codex has an official cloud GitLab beta, but the CI-local/self-managed/air-gapped path is not the default. The project addresses that operational path.
+- The competitive scan found established multi-provider reviewers with hundreds of stars. This project is not unique.
+- **Assessment: not competitive today.** It has no adoption, no independent users, and no unique gap. Submitting now would be truthful but unlikely to succeed.
+- The form answer below is kept accurate so it can be reused after real adoption, or replaced by a stronger project.
 
 ## Form values
 
@@ -25,9 +27,9 @@
 | Email | The email on the applicant's ChatGPT account |
 | First / last name | The applicant's legal name |
 
-## "Why does this repository qualify?" — 490 characters
+## "Why does this repository qualify?" — 496 characters
 
-> Codex now has a cloud GitLab review beta requiring a connected account, a project environment, and GitLab 19.0+ signed webhooks. codex-gitlab-review is an independent MIT adapter for the remaining CI-local gap: it runs Codex CLI in the pipeline with an API key and posts one updateable MR note, including self-managed or older GitLab and air-gapped setups. It reuses Codex CLI and the GitLab API, is tested on Python 3.10-3.13, and I am its primary maintainer. New project, no adoption yet.
+> codex-gitlab-review is an independent MIT adapter that runs Codex CLI in GitLab CI and posts one updateable MR note, aimed at self-managed/older GitLab and API-key-only pipelines that cannot use the official cloud beta. It is not unique: Nikita-Filonov/ai-review and open-pr already cover multi-provider review. This is a small, auditable Codex-specific alternative. It reuses Codex CLI and GitLab API, is tested on Python 3.10-3.13, and I am its primary maintainer. New project, no adoption yet.
 
 ## Supporting evidence
 
@@ -62,6 +64,7 @@ It does not reimplement code review, merge code, approve merge requests, or stor
 
 1. Confirm the public repository and release are visible.
 2. Fill the form with the values above.
-3. Use the 490-character answer unchanged.
+3. Do not submit until the project has real adoption or a maintainer role in an established project. If submitting anyway, use the 496-character answer unchanged.
 4. Accept the program terms yourself.
 5. Do not claim adoption, stars, users, or downloads that do not exist.
+6. Prefer a project with demonstrated users; this one does not have them yet.

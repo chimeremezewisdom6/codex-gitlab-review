@@ -64,3 +64,18 @@ This project only supplies the missing glue.
 2. Compare the GitHub Codex workflow with the absence of a GitLab equivalent.
 3. Run this project's tests and dry-run demo.
 4. Try the CI job in a throwaway GitLab project with a project access token.
+
+
+## Existing alternatives
+
+The AI-review space is crowded. A GitHub search on 2026-12-10 found, among others:
+
+| Project | Stars at scan | Coverage |
+|---|---:|---|
+| [Nikita-Filonov/ai-review](https://github.com/Nikita-Filonov/ai-review) | 624 | GitHub, GitLab, Bitbucket Cloud/Server, Azure DevOps, Gitea; multiple LLMs |
+| [TOMOSIA-VIETNAM/open-pr](https://github.com/TOMOSIA-VIETNAM/open-pr) | 46 | GitHub, GitLab, Bitbucket; Codex and other agents |
+| [mountainowl/bubo](https://github.com/mountainowl/bubo) | 8 | GitLab MRs, GitHub PRs; inline threads |
+| [openqodex/openqodex](https://github.com/openqodex/openqodex) | 1,615 | GitHub PRs and GitHub Action |
+| [BridgLabs/opencodereview](https://github.com/BridgLabs/opencodereview) | 138 | GitHub PRs |
+
+This project does **not** claim a unique gap. It is a narrow, auditable, Codex-specific CI-local adapter. A team should prefer an established multi-provider tool unless it specifically wants this small standard-library implementation.
