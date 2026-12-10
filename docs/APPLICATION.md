@@ -10,7 +10,7 @@
 ## Eligibility position
 
 - The applicant owns this repository and is its primary maintainer.
-- The repository is public, MIT-licensed, has a release, tests, CI, and documentation.
+- The repository is public, MIT-licensed, has a release, 12 tests, documentation, and a CI workflow file (activation is pending a GitHub token with the `workflow` scope).
 - The project is new and has **no independent adoption yet**. No stars, downloads, forks, users, or project age are claimed.
 - The application therefore rests on the ecosystem-importance provision: Codex has an official cloud GitLab beta, but the CI-local/self-managed/air-gapped path remains uncovered. The project addresses that documented operational gap.
 - This is a weaker adoption case than an established project. Acceptance is not guaranteed.
