@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "codex-gitlab-review"
-version = "0.1.2"
+version = "0.1.3"
 description = "Run OpenAI Codex CLI reviews on GitLab merge requests and post an idempotent MR note."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -24,7 +24,7 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-test = ["pytest>=8", "ruff>=0.8", "build>=1"]
+test = ["pytest>=8", "ruff>=0.8", "build>=1", "pyyaml>=6"]
 
 [project.scripts]
 codex-gitlab-review = "codex_gitlab_review.cli:main"

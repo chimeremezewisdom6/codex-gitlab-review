@@ -11,7 +11,7 @@ from codex_gitlab_review.gitlab import GitLabClient, GitLabError
 
 
 @contextlib.contextmanager
-def gitlab_server(notes=None, fail_token=None):
+def gitlab_server(notes=None, fail_token=None, transient=None):
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *args):
             pass
@@ -28,14 +28,27 @@ def gitlab_server(notes=None, fail_token=None):
             self.end_headers()
             self.wfile.write(raw)
 
+        def _transient(self, method):
+            remaining = self.server.transient.get(method, 0)
+            if remaining:
+                self.server.transient[method] = remaining - 1
+                self.server.calls.append((method, self.path, None))
+                self._send(502, {"message": "temporary upstream failure"})
+                return True
+            return False
+
         def do_GET(self):
             if fail_token and self.headers.get("PRIVATE-TOKEN") == fail_token:
                 self._send(403, {"message": "forbidden"})
+                return
+            if self._transient("GET"):
                 return
             self.server.calls.append(("GET", self.path, None))
             self._send(200, self.server.notes)
 
         def do_POST(self):
+            if self._transient("POST"):
+                return
             payload = self._body()
             self.server.calls.append(("POST", self.path, payload))
             note = {"id": 101, **payload}
@@ -43,6 +56,8 @@ def gitlab_server(notes=None, fail_token=None):
             self._send(201, note)
 
         def do_PUT(self):
+            if self._transient("PUT"):
+                return
             payload = self._body()
             self.server.calls.append(("PUT", self.path, payload))
             note = {"id": 101, **payload}
@@ -52,6 +67,7 @@ def gitlab_server(notes=None, fail_token=None):
     server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     server.calls = []
     server.notes = list(notes or [])
+    server.transient = dict(transient or {})
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     try:
@@ -99,3 +115,19 @@ def test_gitlab_http_error_is_reported():
 def test_rejects_non_http_api_url():
     with pytest.raises(GitLabError, match="http"):
         GitLabClient("file:///tmp/gitlab", "secret")
+
+
+def test_retries_transient_get(monkeypatch):
+    monkeypatch.setattr("codex_gitlab_review.gitlab.time.sleep", lambda _: None)
+    with gitlab_server(transient={"GET": 1}) as (url, server):
+        client = GitLabClient(url, "secret")
+        assert client.find_note("group/project", "7", "marker") is None
+    assert [call[0] for call in server.calls] == ["GET", "GET"]
+
+
+def test_does_not_retry_note_creation():
+    with gitlab_server(transient={"POST": 1}) as (url, server):
+        client = GitLabClient(url, "secret")
+        with pytest.raises(GitLabError, match="HTTP 502"):
+            client.create_note("group/project", "7", "review body")
+    assert [call[0] for call in server.calls] == ["POST"]

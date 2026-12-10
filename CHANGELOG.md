@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.3 — 2026-12-10
+
+- Retry transient GitLab GET/PUT failures with bounded backoff and `Retry-After` support.
+- Do not retry note creation, which could duplicate a note.
+- Add a remote-include GitLab CI template.
+- Add a Codex skill and repository `AGENTS.md`.
+- Add template and skill validation tests (16 tests total).
+
 ## 0.1.2 — 2026-12-10
 
 - Correct the positioning: Codex now has an official cloud GitLab beta.

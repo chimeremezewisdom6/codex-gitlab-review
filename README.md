@@ -2,7 +2,7 @@
 
 Run an [OpenAI Codex CLI](https://github.com/openai/codex) review on a GitLab merge request and post the result as a single, updateable MR note.
 
-**Status:** `v0.1.2`, first release 2026-12-10. This is a new independent project. It has no independent adoption yet, and it is not affiliated with or endorsed by OpenAI or GitLab.
+**Status:** `v0.1.3`, first release 2026-12-10. This is a new independent project. It has no independent adoption yet, and it is not affiliated with or endorsed by OpenAI or GitLab.
 
 ## The problem
 
@@ -44,30 +44,18 @@ The adapter is deliberately small: Python standard library only, no service to d
 
 ## Quick start in GitLab CI
 
-Add `OPENAI_API_KEY` and `GITLAB_TOKEN` as masked, protected CI/CD variables. Then add this job to `.gitlab-ci.yml`:
+Add `OPENAI_API_KEY` and `GITLAB_TOKEN` as masked, protected CI/CD variables. Then include the pinned job:
 
 ```yaml
-codex-review:
-  image: node:22-bookworm
-  stage: test
-  rules:
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-  variables:
-    GIT_DEPTH: "0"
-    CODEX_VERSION: "0.176.0"
-  before_script:
-    - apt-get update
-    - apt-get install -y --no-install-recommends python3 python3-pip git
-    - npm install -g "@openai/codex@${CODEX_VERSION}"
-    - python3 -m pip install --quiet --break-system-packages "codex-gitlab-review @ git+https://github.com/chimeremezewisdom6/codex-gitlab-review.git@v0.1.2"
-    - git fetch --no-tags origin "$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
-  script:
-    - codex-gitlab-review --base "origin/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
+include:
+  - remote: https://raw.githubusercontent.com/chimeremezewisdom6/codex-gitlab-review/v0.1.3/templates/gitlab-ci.yml
 ```
+
+The remote template is also in [`templates/gitlab-ci.yml`](templates/gitlab-ci.yml). A fully expanded copy is in [`examples/gitlab-ci.yml`](examples/gitlab-ci.yml).
 
 The job is intentionally limited to merge-request pipelines. Do not expose the API key or GitLab token to untrusted fork pipelines. GitLab protected variables are the right control for this.
 
-A copy is in [`examples/gitlab-ci.yml`](examples/gitlab-ci.yml).
+If your GitLab instance blocks remote includes, copy the job YAML into `.gitlab-ci.yml` and change `CODEX_GITLAB_REVIEW_VERSION` if needed.
 
 ## Local usage
 
@@ -133,13 +121,17 @@ GitLab MR pipeline
 
 The note contains a hidden marker (`<!-- codex-gitlab-review:v1 -->`). That marker is what makes re-runs idempotent. A review is never posted twice by this tool unless the existing note was deleted.
 
+## Codex skill
+
+A repository-level Codex skill is in [`.agents/skills/codex-gitlab-review/SKILL.md`](.agents/skills/codex-gitlab-review/SKILL.md). It documents the safe dry-run, the required variables, and the idempotency check. Repository guidance for coding agents is in [`AGENTS.md`](AGENTS.md).
+
 ## Alternatives
 
 This is not the only AI reviewer for GitLab. Established projects such as [Nikita-Filonov/ai-review](https://github.com/Nikita-Filonov/ai-review) cover more providers and models. This project is deliberately narrow: a small, auditable, Codex-specific CI-local adapter.
 
 ## Continuous integration
 
-A GitHub Actions workflow is provided at [`ci/github-actions.yml`](ci/github-actions.yml). To activate it, copy it to `.github/workflows/ci.yml` and commit. This repository's publishing token did not have the GitHub `workflow` scope, so the workflow is shipped as a normal file rather than an active workflow. The test matrix is Python 3.10-3.13 with `ruff` and `pytest`.
+A GitHub Actions workflow is provided at [`ci/github-actions.yml`](ci/github-actions.yml). To activate it, copy it to `.github/workflows/ci.yml` and commit. This repository's publishing token did not have the GitHub `workflow` scope, so the workflow is shipped as a normal file rather than an active workflow. The test matrix is Python 3.10-3.13 with `ruff` and `pytest`. The suite has 16 tests.
 
 ## Tests
 
@@ -152,6 +144,8 @@ The suite covers:
 
 - GitLab API request paths, auth header, JSON payloads, and error handling against a real local HTTP server.
 - Idempotent create-versus-update behavior.
+- Bounded retries for transient GET/PUT failures, and no automatic retry for note creation.
+- The GitLab CI template and Codex skill metadata.
 - CLI environment resolution.
 - Codex command construction.
 - A real subprocess call to a fake Codex executable, including failure handling.
@@ -168,7 +162,7 @@ The tests do not call OpenAI or GitLab. They do exercise the real HTTP and subpr
 
 ## Limitations
 
-- GitLab only in `v0.1.2`; Azure DevOps and Bitbucket are on the roadmap.
+- GitLab only in `v0.1.3`; Azure DevOps and Bitbucket are on the roadmap.
 - Posts one MR note, not inline discussions.
 - Requires a Codex login or API key; review usage may consume OpenAI API credits.
 - The GitLab token must be able to create notes; `CI_JOB_TOKEN` is not guaranteed to work.

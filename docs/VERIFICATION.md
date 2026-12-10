@@ -26,8 +26,8 @@ All checks passed!
 
 ```text
 $ python -m pytest
-...........                                                              [100%]
-12 passed in 2.58s
+................                                                         [100%]
+16 passed in 3.62s
 ```
 
 Coverage by behavior:
@@ -45,21 +45,25 @@ Coverage by behavior:
 | Existing note update through the CLI | `tests/test_cli.py::test_updates_existing_note` |
 | Missing-token error | `tests/test_cli.py::test_missing_token_is_a_clear_error` |
 | Codex failure propagation | `tests/test_cli.py::test_codex_failure_is_reported` |
+| Bounded retry for a transient GitLab GET | `tests/test_gitlab.py::test_retries_transient_get` |
+| No automatic retry for note creation | `tests/test_gitlab.py::test_does_not_retry_note_creation` |
+| GitLab CI template structure | `tests/test_templates.py::test_gitlab_template_is_a_merge_request_job` |
+| Codex skill frontmatter | `tests/test_templates.py::test_skill_frontmatter_is_valid` |
 
 ## Build
 
 ```text
 $ python -m build
-Successfully built codex_gitlab_review-0.1.2.tar.gz and codex_gitlab_review-0.1.2-py3-none-any.whl
+Successfully built codex_gitlab_review-0.1.3.tar.gz and codex_gitlab_review-0.1.3-py3-none-any.whl
 ```
 
 ## Clean installation
 
 ```text
 $ python3 -m venv /tmp/cgr-clean
-$ /tmp/cgr-clean/bin/python -m pip install dist/codex_gitlab_review-0.1.2-py3-none-any.whl
+$ /tmp/cgr-clean/bin/python -m pip install dist/codex_gitlab_review-0.1.3-py3-none-any.whl
 $ /tmp/cgr-clean/bin/codex-gitlab-review --version
-0.1.0
+0.1.3
 ```
 
 ## Dry-run
