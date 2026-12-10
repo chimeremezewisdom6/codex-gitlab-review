@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.2 — 2026-12-10
+
+- Correct the positioning: Codex now has an official cloud GitLab beta.
+- Document the remaining CI-local gap: self-managed/older GitLab, air-gapped networks, API-key-only pipelines, and no Codex Cloud connection.
+- Keep the implementation and tests unchanged.
+
+
 ## 0.1.1 — 2026-12-10
 
 - Reject non-HTTP(S) GitLab API URLs.

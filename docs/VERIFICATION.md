@@ -50,14 +50,14 @@ Coverage by behavior:
 
 ```text
 $ python -m build
-Successfully built codex_gitlab_review-0.1.0.tar.gz and codex_gitlab_review-0.1.0-py3-none-any.whl
+Successfully built codex_gitlab_review-0.1.2.tar.gz and codex_gitlab_review-0.1.2-py3-none-any.whl
 ```
 
 ## Clean installation
 
 ```text
 $ python3 -m venv /tmp/cgr-clean
-$ /tmp/cgr-clean/bin/python -m pip install dist/codex_gitlab_review-0.1.0-py3-none-any.whl
+$ /tmp/cgr-clean/bin/python -m pip install dist/codex_gitlab_review-0.1.2-py3-none-any.whl
 $ /tmp/cgr-clean/bin/codex-gitlab-review --version
 0.1.0
 ```

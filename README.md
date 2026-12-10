@@ -2,17 +2,27 @@
 
 Run an [OpenAI Codex CLI](https://github.com/openai/codex) review on a GitLab merge request and post the result as a single, updateable MR note.
 
-**Status:** `v0.1.1`, first release 2026-12-10. This is a new independent project. It has no independent adoption yet, and it is not affiliated with or endorsed by OpenAI or GitLab.
+**Status:** `v0.1.2`, first release 2026-12-10. This is a new independent project. It has no independent adoption yet, and it is not affiliated with or endorsed by OpenAI or GitLab.
 
 ## The problem
 
-Codex ships first-class GitHub workflows. It does not ship a native GitLab merge-request review job. There are open requests for native non-GitHub integrations in the Codex repository:
+Codex now ships a **GitLab code review beta**. That beta runs in Codex cloud and requires a connected GitLab account, a project environment, and, for signed webhooks, GitLab 19.0 or newer. It is the right default for teams already using Codex Cloud.
 
-- [openai/codex#63437 — Codex does not create GitLab webhook](https://github.com/openai/codex/issues/63437)
+That still leaves a real CI-local gap:
+
+- self-managed GitLab older than 19.0, or instances that cannot receive cloud webhooks;
+- air-gapped or restricted networks where Codex Cloud cannot reach the repository;
+- teams that authenticate Codex CLI with an API key and do not use Codex Cloud;
+- pipelines that need a review artifact without connecting a ChatGPT workspace.
+
+This project is the CI-local alternative. Codex CLI runs inside the GitLab job; the only external calls are the OpenAI API and the GitLab API. It is complementary to the official beta, not a replacement for it.
+
+The official beta is documented at:
+https://developers.openai.com/codex/third-party/gitlab
+
+The remaining non-GitHub integration requests are also open:
 - [openai/codex#10665 — Native Azure DevOps integration](https://github.com/openai/codex/issues/10665)
 - [openai/codex#15618 — Native Bitbucket integration](https://github.com/openai/codex/issues/15618)
-
-This project addresses the GitLab CI case now, without waiting for a native integration. It does not claim to be a Codex feature, and it does not copy Codex source code.
 
 ## What it adds
 
@@ -49,7 +59,7 @@ codex-review:
     - apt-get update
     - apt-get install -y --no-install-recommends python3 python3-pip git
     - npm install -g "@openai/codex@${CODEX_VERSION}"
-    - python3 -m pip install --quiet --break-system-packages "codex-gitlab-review @ git+https://github.com/chimeremezewisdom6/codex-gitlab-review.git@v0.1.1"
+    - python3 -m pip install --quiet --break-system-packages "codex-gitlab-review @ git+https://github.com/chimeremezewisdom6/codex-gitlab-review.git@v0.1.2"
     - git fetch --no-tags origin "$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
   script:
     - codex-gitlab-review --base "origin/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
@@ -154,7 +164,7 @@ The tests do not call OpenAI or GitLab. They do exercise the real HTTP and subpr
 
 ## Limitations
 
-- GitLab only in `v0.1.1`; Azure DevOps and Bitbucket are on the roadmap.
+- GitLab only in `v0.1.2`; Azure DevOps and Bitbucket are on the roadmap.
 - Posts one MR note, not inline discussions.
 - Requires a Codex login or API key; review usage may consume OpenAI API credits.
 - The GitLab token must be able to create notes; `CI_JOB_TOKEN` is not guaranteed to work.

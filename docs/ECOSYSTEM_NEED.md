@@ -2,17 +2,26 @@
 
 ## The gap
 
-Codex CLI can review a repository locally, but it does not ship a GitLab merge-request review job. GitHub users get a native workflow; GitLab users must assemble the CI plumbing themselves.
+Codex now has an official **GitLab code review beta**. The beta runs in Codex cloud and requires a connected GitLab account, a project environment, and, for signed webhooks, GitLab 19.0 or newer. It is the right choice for teams already using Codex Cloud.
 
-The need is documented in OpenAI's own issue tracker:
+The remaining gap is the **CI-local path**:
+
+- self-managed GitLab older than 19.0, or instances that cannot receive cloud webhooks;
+- air-gapped or restricted networks where Codex Cloud cannot reach the repository;
+- teams that authenticate Codex CLI with an API key and do not use Codex Cloud;
+- pipelines that need a review artifact without connecting a ChatGPT workspace.
+
+The official beta is documented here:
+https://developers.openai.com/codex/third-party/gitlab
+
+The non-GitHub integration requests remain open:
 
 | Request | State | Why it matters |
 |---|---|---|
-| [openai/codex#63437](https://github.com/openai/codex/issues/63437) — Codex does not create GitLab webhook | Open | GitLab is a first-class Git host, but Codex's webhook path is GitHub-centric. |
 | [openai/codex#10665](https://github.com/openai/codex/issues/10665) — Native Azure DevOps integration | Open | Large enterprises use Azure Repos; they are asking for the same integration class. |
 | [openai/codex#15618](https://github.com/openai/codex/issues/15618) — Native Bitbucket integration | Open | Bitbucket users are asking for the same integration class. |
 
-These issues are evidence of demand for non-GitHub integrations. They are not evidence that OpenAI endorses this project, and they are not this project's users.
+These issues are evidence of demand for non-GitHub integrations. They are not evidence that OpenAI endorses this project, and they are not this project's users. The GitLab beta is official; this project is not.
 
 ## What this project changes
 
