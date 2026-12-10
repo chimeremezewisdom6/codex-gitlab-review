@@ -1,0 +1,168 @@
+# codex-gitlab-review
+
+Run an [OpenAI Codex CLI](https://github.com/openai/codex) review on a GitLab merge request and post the result as a single, updateable MR note.
+
+**Status:** `v0.1.0`, first release 2026-12-10. This is a new independent project. It has no independent adoption yet, and it is not affiliated with or endorsed by OpenAI or GitLab.
+
+## The problem
+
+Codex ships first-class GitHub workflows. It does not ship a native GitLab merge-request review job. There are open requests for native non-GitHub integrations in the Codex repository:
+
+- [openai/codex#63437 — Codex does not create GitLab webhook](https://github.com/openai/codex/issues/63437)
+- [openai/codex#10665 — Native Azure DevOps integration](https://github.com/openai/codex/issues/10665)
+- [openai/codex#15618 — Native Bitbucket integration](https://github.com/openai/codex/issues/15618)
+
+This project addresses the GitLab CI case now, without waiting for a native integration. It does not claim to be a Codex feature, and it does not copy Codex source code.
+
+## What it adds
+
+Codex CLI already performs the review. This project supplies the missing GitLab glue:
+
+1. Reads the GitLab merge-request environment (`CI_PROJECT_ID`, `CI_MERGE_REQUEST_IID`, target branch).
+2. Runs `codex exec review --base origin/<target>` in the checked-out repository.
+3. Posts the review to the MR as a note.
+4. Re-runs update the same note instead of creating duplicate comments.
+
+The adapter is deliberately small: Python standard library only, no service to deploy, no database, no queue.
+
+## Requirements
+
+- Python 3.10 or newer.
+- [OpenAI Codex CLI](https://github.com/openai/codex) on `PATH` (`codex --version`).
+- An OpenAI API key, or an existing Codex login, for the review step.
+- A GitLab token with `api` scope that can create MR notes. A project access token or personal access token works. `CI_JOB_TOKEN` is not sufficient on all GitLab versions.
+
+## Quick start in GitLab CI
+
+Add `OPENAI_API_KEY` and `GITLAB_TOKEN` as masked, protected CI/CD variables. Then add this job to `.gitlab-ci.yml`:
+
+```yaml
+codex-review:
+  image: node:22-bookworm
+  stage: test
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  variables:
+    GIT_DEPTH: "0"
+    CODEX_VERSION: "0.176.0"
+  before_script:
+    - apt-get update
+    - apt-get install -y --no-install-recommends python3 python3-pip git
+    - npm install -g "@openai/codex@${CODEX_VERSION}"
+    - python3 -m pip install --quiet --break-system-packages "codex-gitlab-review @ git+https://github.com/chimeremezewisdom6/codex-gitlab-review.git@v0.1.0"
+    - git fetch --no-tags origin "$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
+  script:
+    - codex-gitlab-review --base "origin/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
+```
+
+The job is intentionally limited to merge-request pipelines. Do not expose the API key or GitLab token to untrusted fork pipelines. GitLab protected variables are the right control for this.
+
+A copy is in [`examples/gitlab-ci.yml`](examples/gitlab-ci.yml).
+
+## Local usage
+
+```bash
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -e '.[test]'
+
+export OPENAI_API_KEY="..."
+export GITLAB_TOKEN="..."
+
+codex-gitlab-review \
+  --project-id 123 \
+  --mr-iid 45 \
+  --base origin/main
+```
+
+Dry-run without calling GitLab:
+
+```bash
+codex-gitlab-review --review-file examples/review.md --dry-run
+```
+
+Use an existing review file instead of invoking Codex:
+
+```bash
+codex-gitlab-review \
+  --review-file examples/review.md \
+  --project-id 123 \
+  --mr-iid 45
+```
+
+All options:
+
+```text
+--project-id     GitLab project ID or URL-encoded path (default: CI_PROJECT_ID)
+--mr-iid         Merge request IID (default: CI_MERGE_REQUEST_IID)
+--api-url        GitLab API base URL (default: CI_API_V4_URL or gitlab.com/api/v4)
+--token          GitLab token (default: GITLAB_TOKEN)
+--base           Git ref for Codex review (default: origin/<target branch>)
+--codex-bin      Codex executable (default: codex)
+--model          Optional Codex model override
+--repo           Repository working tree (default: .)
+--timeout        Codex timeout in seconds (default: 900)
+--dry-run        Print the note body; do not call GitLab
+--no-login       Do not run codex login even when OPENAI_API_KEY is set
+--review-file    Use an existing review file; '-' reads stdin
+--output         Write the final note body to a file
+```
+
+## How it works
+
+```text
+GitLab MR pipeline
+  -> checkout + fetch target branch
+  -> codex exec review --base origin/<target>
+  -> review text
+  -> find existing note containing the marker
+       -> found: PUT /notes/:id
+       -> absent: POST /notes
+  -> one Codex review note on the MR
+```
+
+The note contains a hidden marker (`<!-- codex-gitlab-review:v1 -->`). That marker is what makes re-runs idempotent. A review is never posted twice by this tool unless the existing note was deleted.
+
+## Tests
+
+```bash
+python -m pip install -e '.[test]'
+python -m pytest -q
+```
+
+The suite covers:
+
+- GitLab API request paths, auth header, JSON payloads, and error handling against a real local HTTP server.
+- Idempotent create-versus-update behavior.
+- CLI environment resolution.
+- Codex command construction.
+- A real subprocess call to a fake Codex executable, including failure handling.
+
+The tests do not call OpenAI or GitLab. They do exercise the real HTTP and subprocess code paths.
+
+## Security
+
+- Keep `OPENAI_API_KEY` and `GITLAB_TOKEN` masked and protected.
+- Use a dedicated GitLab token with the smallest scope that can create notes.
+- Codex reviews untrusted repository content. Treat review output as advisory, not as a trusted instruction.
+- This tool does not merge, approve, or push code.
+- See [`SECURITY.md`](SECURITY.md) for the threat model and reporting process.
+
+## Limitations
+
+- GitLab only in `v0.1.0`; Azure DevOps and Bitbucket are on the roadmap.
+- Posts one MR note, not inline discussions.
+- Requires a Codex login or API key; review usage may consume OpenAI API credits.
+- The GitLab token must be able to create notes; `CI_JOB_TOKEN` is not guaranteed to work.
+- No independent adoption data yet. The upstream demand links above are about the missing integration, not about this project's usage.
+
+## Attribution
+
+- [OpenAI Codex CLI](https://github.com/openai/codex), Apache-2.0. Codex is installed as an external dependency; no Codex source is vendored.
+- [GitLab REST API](https://docs.gitlab.com/ee/api/merge_requests.html#add-a-note-to-a-merge-request), used through its public HTTP API.
+
+This project is MIT-licensed. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
+
+## Contributing and roadmap
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`ROADMAP.md`](ROADMAP.md). The next useful additions are Azure DevOps and Bitbucket adapters, inline discussions, and a prebuilt container image.

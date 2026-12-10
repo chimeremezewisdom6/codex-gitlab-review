@@ -1,0 +1,16 @@
+codex-review:
+  image: node:22-bookworm
+  stage: test
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  variables:
+    GIT_DEPTH: "0"
+    CODEX_VERSION: "0.176.0"
+  before_script:
+    - apt-get update
+    - apt-get install -y --no-install-recommends python3 python3-pip git
+    - npm install -g "@openai/codex@${CODEX_VERSION}"
+    - python3 -m pip install --quiet --break-system-packages "codex-gitlab-review @ git+https://github.com/chimeremezewisdom6/codex-gitlab-review.git@v0.1.0"
+    - git fetch --no-tags origin "$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
+  script:
+    - codex-gitlab-review --base "origin/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"

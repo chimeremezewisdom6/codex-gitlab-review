@@ -1,0 +1,10 @@
+This project invokes the OpenAI Codex CLI as an external dependency.
+
+OpenAI Codex CLI
+Copyright OpenAI
+License: Apache License 2.0
+https://github.com/openai/codex
+
+No Codex CLI source code is vendored in this repository. Codex is installed
+separately by the user or by the CI job. This project is unofficial and is not
+affiliated with or endorsed by OpenAI or GitLab.
