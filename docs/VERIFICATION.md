@@ -11,6 +11,10 @@ ruff (latest installed in the test venv)
 pytest 8.x
 ```
 
+## CI workflow
+
+The workflow is in `ci/github-actions.yml`. It was not activated in the publishing repository because the available GitHub token lacks the `workflow` scope. Copy it to `.github/workflows/ci.yml` to activate it.
+
 ## Lint
 
 ```text

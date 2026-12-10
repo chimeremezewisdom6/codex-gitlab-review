@@ -123,6 +123,10 @@ GitLab MR pipeline
 
 The note contains a hidden marker (`<!-- codex-gitlab-review:v1 -->`). That marker is what makes re-runs idempotent. A review is never posted twice by this tool unless the existing note was deleted.
 
+## Continuous integration
+
+A GitHub Actions workflow is provided at [`ci/github-actions.yml`](ci/github-actions.yml). To activate it, copy it to `.github/workflows/ci.yml` and commit. This repository's publishing token did not have the GitHub `workflow` scope, so the workflow is shipped as a normal file rather than an active workflow. The test matrix is Python 3.10-3.13 with `ruff` and `pytest`.
+
 ## Tests
 
 ```bash

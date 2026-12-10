@@ -7,7 +7,7 @@
 - [x] Create or update one MR note using a hidden marker.
 - [x] Dry-run and review-file modes.
 - [x] Unit and local integration tests.
-- [x] GitHub Actions CI.
+- [~] GitHub Actions workflow provided in `ci/github-actions.yml`; activation needs the `workflow` scope.
 
 ## v0.2.0 — more CI providers
 
